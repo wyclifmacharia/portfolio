@@ -296,24 +296,26 @@ footer {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.5rem;
   background: #101726;
   border-radius: 18px;
-  padding: 1.2rem 0.8rem;
+  padding: 1.5rem 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 0 24px rgba(0,0,0,0.3);
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
+  flex-wrap: wrap;
 }
 
 .contacts .contact-info {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  min-width: 220px;
-  max-width: 260px;
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: 350px;
 }
 
 .contacts .contact-card {
@@ -346,14 +348,14 @@ footer {
 }
 
 .contacts .form {
-  flex: 1;
+  flex: 2 1 350px;
   background: #172133;
   border-radius: 12px;
-  padding: 1.1rem 0.8rem 1.1rem 0.8rem;
+  padding: 1.5rem 1.5rem;
   box-shadow: 0 2px 12px rgba(0,0,0,0.18);
   color: #fff;
-  min-width: 220px;
-  max-width: 400px;
+  min-width: 0;
+  max-width: 600px;
 }
 
 .contacts .form h1 {
@@ -409,28 +411,28 @@ footer {
   .contacts {
     flex-direction: column;
     align-items: stretch;
-    gap: 2rem;
+    gap: 1.5rem;
   }
   .contacts .contact-info {
-    flex-direction: row;
-    justify-content: center;
-    gap: 1.5rem;
+    flex-direction: column;
+    max-width: 100%;
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contacts .form {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 700px) {
   .contacts {
-    padding: 1.2rem 0.5rem;
+    padding: 1rem 0.3rem;
   }
   .contacts .form {
-    padding: 1.2rem 0.5rem;
-    min-width: unset;
-    max-width: unset;
+    padding: 1rem 0.3rem;
   }
   .contacts .contact-info {
-    flex-direction: column;
-    min-width: unset;
-    gap: 1rem;
+    gap: 0.7rem;
   }
 }
 
