@@ -42,9 +42,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.head.appendChild(style);
 });
 
-/**
- * Initialize mobile navigation toggle functionality
- */
+
 function initializeMobileNav() {
     const navToggle = document.querySelector('.nav-toggle');
     const nav = document.querySelector('nav');
@@ -118,9 +116,7 @@ function animateWyclidName() {
     }
 }
 
-/**
- * Initialize active navigation highlighting based on scroll position
- */
+
 function initializeActiveNavigation() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('nav ul li a[href^="#"]');
