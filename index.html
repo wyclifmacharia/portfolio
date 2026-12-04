@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./style.css" />
     <script src="https://kit.fontawesome.com/552c5c1337.js" crossorigin="anonymous"></script>
     <script src="./script.js" defer></script>
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
 </head>
 <body>
     <header>
@@ -125,13 +126,12 @@ Working within the Operations Division, Service Delivery Department, I contribut
             <div class="projects-cards">
              <p>
                   <strong>Mobile Transaction Wallet</strong><br />
-                  Developed a Transaction mobile wallet  using hava ,bootstrap and postgress to simulate real mobile waller 
-
+                  Developed a mobile digital wallet using Java, Bootstrap, and PostgreSQL, designed to simulate real-world mobile wallet operations and digital financial transactions.
         
               </p>
                  <p>
                   <strong>Soviet Electronics website </strong><br />
-                  Developed a marketing website for Soviet Electronics ,for marketting services they  offere ,facilitate booking and tracking  
+                  Developed a dynamic business website for Soviet Electronics to showcase its products and services, facilitate online customer bookings, enable service request tracking, and enhance customer engagement through a user-friendly digital platform.
 
         
               </p>
@@ -207,26 +207,108 @@ Working within the Operations Division, Service Delivery Department, I contribut
             </div>
         </section>
 
-        <section id="certifications" class="certifications">
-            <h1>Certifications</h1>
+       
+<section id="certifications" class="certifications">
+    <h1>Certifications</h1>
 
-            <div class="exp-cards">
-                <div class="exp-card">
-                    <h2>QA/QE ENGINEER </h2>
-                    <p>TEACH TO GIVE </p>
-                </div>
-                <div class="exp-card">
-                    <h2>Introduction to the AI and Emerging technologie , 2024</h2>
-                    <p>Alison Learning Platform, 2023</p>
-                </div>
-                <div class="exp-card">
-                    <h2>Diploma in machine learning </h2>
-                    <p>Alison learning platform,still ongoing </p>
-                </div>
+    <div class="exp-cards">
 
-                
-            </div>
-        </section>
+        <!-- QA/QE Engineer -->
+        <div class="exp-card certification-card">
+            <h2>QA/QE Engineer</h2>
+            <p>Teach To Give</p>
+
+            <button
+                type="button"
+                class="certificate-view-btn"
+                onclick="viewCertificate('certificates/qa-qe-certificate.pdf', 'QA/QE Engineer')"
+                title="View Certificate">
+
+                <i class="fas fa-eye"></i>
+                View Certificate
+
+            </button>
+        </div>
+
+        <!-- Artificial Intelligence -->
+        <div class="exp-card certification-card">
+            <h2>Introduction to AI and Emerging Technologies</h2>
+            <p>Alison Learning Platform, 2023</p>
+
+            <button
+                type="button"
+                class="certificate-view-btn"
+                onclick="viewCertificate('certificates/ai-certificate.pdf', 'Introduction to AI and Emerging Technologies')"
+                title="View Certificate">
+
+                <i class="fas fa-eye"></i>
+                View Certificate
+
+            </button>
+        </div>
+
+        <!-- Machine Learning -->
+        <div class="exp-card certification-card">
+            <h2>Diploma in Machine Learning</h2>
+            <p>Alison Learning Platform</p>
+
+            <span class="certificate-ongoing">
+                <i class="fas fa-clock"></i>
+                In Progress
+            </span>
+        </div>
+
+    </div>
+</section>
+
+<!-- Certificate Preview Modal -->
+<dialog id="certificate-modal" class="certificate-modal">
+
+    <div class="certificate-modal-header">
+
+        <h2 id="certificate-title">
+            Certificate Preview
+        </h2>
+
+        <button
+            type="button"
+            class="certificate-close"
+            onclick="closeCertificate()"
+            aria-label="Close certificate">
+
+            &times;
+
+        </button>
+
+    </div>
+
+    <iframe
+        id="certificate-frame"
+        title="Certificate Preview">
+    </iframe>
+
+    <div class="certificate-modal-footer">
+
+        <a
+            id="certificate-open"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <i class="fas fa-external-link-alt"></i>
+            Open Certificate
+
+        </a>
+
+        <a id="certificate-download" download>
+
+            <i class="fas fa-download"></i>
+            Download
+
+        </a>
+
+    </div>
+
+</dialog>
 
             <section class="contacts">
 
