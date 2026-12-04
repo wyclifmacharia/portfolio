@@ -248,18 +248,52 @@ Working within the Operations Division, Service Delivery Department, I contribut
         </div>
     </div>
 
-    <div class="form">
-        <h1>Reach Out!</h1>
-        <form class="flex" action="#" method="post">
-            <input type="text" name="fullname" placeholder="Full Name" required />
-            <input type="email" name="email" placeholder="Email Address" required />
-            <input type="text" name="subject" placeholder="Subject" required />
-            <textarea name="message" placeholder="Message" rows="4" required></textarea>
-            <button type="submit">Send Message <br> Cooming soon!
-            
-            </button>
-        </form>
-    </div>
+
+<div class="form">
+    <h1>Reach Out!</h1>
+
+    <form class="flex" id="contact-form">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            maxlength="100"
+            required
+        />
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+        />
+
+        <input
+            type="text"
+            name="subject"
+            placeholder="Subject"
+            maxlength="150"
+            required
+        />
+
+        <textarea
+            name="message"
+            placeholder="Message"
+            rows="4"
+            maxlength="3000"
+            required
+        ></textarea>
+
+        <button type="submit" id="send-button">
+            Send Message
+        </button>
+
+        <p id="form-status" role="status" aria-live="polite"></p>
+
+    </form>
+</div>
+
 
             </section>
     </main>
@@ -278,5 +312,76 @@ Working within the Operations Division, Service Delivery Department, I contribut
         <p>&copy; 2023 wyclif All rights reserved.</p>
     </footer>
     <!-- Republish portfolio website -->
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+<script>
+    const contactForm = document.getElementById("contact-form");
+    const sendButton = document.getElementById("send-button");
+    const formStatus = document.getElementById("form-status");
+
+    // Handle contact form submission
+    contactForm.addEventListener("submit", async function (event) {
+
+        // Prevent page refresh
+        event.preventDefault();
+
+        if (sendButton.disabled) return;
+
+        // Update button state
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending...";
+        formStatus.textContent = "";
+
+        try {
+
+            // Initialize EmailJS
+            emailjs.init({
+                publicKey: "axA0ADpPLbQyuoVfU",
+                blockHeadless: true,
+                limitRate: {
+                    id: "portfolio-contact",
+                    throttle: 10000
+                }
+            });
+
+            // Send email
+            const response = await emailjs.sendForm(
+                "service_fe7g1yi",
+                "template_xr7nx9n",
+                contactForm
+            );
+
+            // Success message
+            formStatus.style.color = "#00dfa0";
+            formStatus.textContent =
+                "Message sent successfully! Thank you for reaching out.";
+
+            // Clear form
+            contactForm.reset();
+
+            console.log("EMAIL SENT:", response.status);
+
+        } catch (error) {
+
+            // Error message
+            formStatus.style.color = "#ff6b6b";
+            formStatus.textContent =
+                "Failed to send message. Please try again later.";
+
+            console.error("EMAILJS ERROR:", error);
+
+        } finally {
+
+            // Restore button
+            sendButton.disabled = false;
+            sendButton.textContent = "Send Message";
+
+        }
+
+    });
+</script>
+
 </body>
 </html>
